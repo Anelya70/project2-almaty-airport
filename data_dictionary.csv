@@ -1,0 +1,27 @@
+column,meaning,type,unit,allowed_range,missing_value_handling
+flight_id,Anonymous flight key,text,-,"ALA-00001..ALA-99999, unique",none
+sched_arrival,"Scheduled arrival time (local, UTC+5)",datetime,YYYY-MM-DD HH:MM,2025-06-01..2025-08-31,none
+actual_arrival,Actual on-block time (local),datetime,YYYY-MM-DD HH:MM,sched -25 min..+300 min,none
+delay_min,actual - scheduled,numeric,minutes,-25..300,none
+day_of_week,Day of actual arrival,categorical,-,Monday..Sunday,none
+arr_hour,Clock hour of actual arrival,numeric (int),hour,0..23,none
+origin_region,Region the flight comes from,categorical,-,"CIS, Turkey, Middle East, Europe, East Asia, South Asia",none
+carrier_type,Kazakh or foreign airline,categorical,-,"KZ carrier, foreign carrier",none
+aircraft_type,Aircraft model,categorical,-,"A320, A321, B737, E190, B767, B787, A330",none
+body_type,Narrow- or wide-body,categorical,-,"narrow, wide",none
+stand_type,Contact stand (jet bridge) or remote (bus),categorical,-,"contact, remote, unknown",'unknown'
+seats,Seats on the aircraft,numeric (int),seats,108..290,none
+pax,Arriving passengers,numeric (int),passengers,1..seats,imputed: seats x median load of type
+kz_citizen_share,Share of Kazakh citizens on board,numeric,fraction,0.05..0.95,imputed: region median
+egate_share,Passengers who used e-gates,numeric,% of pax,0..100,none
+manual_pax,Passengers using manual booths = pax x (1 - egate_share),numeric,passengers,0..290,none
+arrivals_same_hour,International arrivals in the same date-hour,numeric (int),flights,1..15,none
+arrival_load_group,Grouping of arrivals_same_hour (H0-1),categorical,-,"1-2, 3, 4+",none
+booths_open,Manual passport booths open (clock roster),numeric (int),booths,1..20,imputed: roster of same hour
+booths_needed,"Booths the schedule needs: manual pax in the hour x 1.4 min / 60, rounded up",numeric (int),booths,1..40,none
+booth_gap,booths_open - booths_needed,numeric (int),booths,-30..20,none
+understaffed,booth_gap < 0 (H0-2 group),categorical,-,"yes, no",none
+off_schedule,|delay_min| > 15 (H0-3 group),categorical,-,"on, off",none
+passport_wait_avg_min,TARGET: mean wait at passport control for this flight's passengers,numeric,minutes,0..300,rows dropped if missing
+passport_wait_p90_min,90th percentile wait for this flight,numeric,minutes,0..300,NaN (descriptive only)
+breach_30min,TARGET (H0-2): 1 if passport_wait_avg_min > 30,binary,0/1,"0, 1",none
