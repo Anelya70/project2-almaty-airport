@@ -72,7 +72,7 @@ Missing codes ('', n/a, -, NULL) → NaN · exact duplicates dropped · 3 date f
 | `booths_needed` | Booths the schedule needs: manual pax in the hour x 1.4 min / 60, rounded up | numeric (int) | booths | 1..40 | none |
 | `booth_gap` | booths_open - booths_needed | numeric (int) | booths | -30..20 | none |
 | `understaffed` | booth_gap < 0 (H0-2 group) | categorical | - | yes, no | none |
-| `off_schedule` | |delay_min| > 15 (H0-3 group) | categorical | - | on, off | none |
+| `off_schedule` | abs(delay_min) > 15 (H0-3 group) | categorical | - | on, off | none |
 | `passport_wait_avg_min` | TARGET: mean wait at passport control for this flight's passengers | numeric | minutes | 0..300 | rows dropped if missing |
 | `passport_wait_p90_min` | 90th percentile wait for this flight | numeric | minutes | 0..300 | NaN (descriptive only) |
 | `breach_30min` | TARGET (H0-2): 1 if passport_wait_avg_min > 30 | binary | 0/1 | 0, 1 | none |
